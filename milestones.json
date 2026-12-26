@@ -1,0 +1,81 @@
+{
+  "task_id": "17277",
+  "title": "物流派单事件流可观测性：乱序时间线重建、阶段耗时直方图分位、停滞运单检测与多窗口告警状态机",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与表结构骨架",
+      "depends_on": [],
+      "checkpoint": "task.yaml / instruction.md / validate_structure.py 通过",
+      "check": "python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "事件入账与时间线重建",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "InvalidStage、DuplicateEvent、整批原子性、同 at 按阶段序号与 event_id 排序、乱序到达 out_of_order=True、durations 与 total_sec",
+      "check": "pytest tests/test_outputs.py -k 'ingest or timeline' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "阶段耗时分位与直方图",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "线性插值 50/90/95/99、NoSamples、边界含等号、非法 bounds、整数键格式",
+      "check": "pytest tests/test_outputs.py -k 'percentile or histogram' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "停滞检测与快照",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "1800 等号边界、terminal 跳过、排序、pipeline_snapshot open 与 oldest_age",
+      "check": "pytest tests/test_outputs.py -k 'stall or snapshot' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M5",
+      "name": "告警状态机与去重抑制",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "PENDING→FIRING 等号边界、cooldown 重复提醒、RESOLVED、label 隔离、去重窗口严格小于、fingerprint 排序",
+      "check": "pytest tests/test_outputs.py -k 'alert or dedupe' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解通过、8/8 变异被杀、ruff/mypy 0、反作弊审计通过",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}

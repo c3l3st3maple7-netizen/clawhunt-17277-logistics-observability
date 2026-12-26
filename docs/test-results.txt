@@ -1,0 +1,29 @@
+== [1/9] structure check ==
+{"ok": true, "task_id": "17277", "milestones": 6, "dag_edges": 7, "acyclic": true, "mutants": 8, "model_trial": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b", "checks": ["instruction.md", "milestones.json", "solution/solve.sh", "tests/test_outputs.py", "scripts/run.sh", "docs/SOURCES.md", "docs/PROVENANCE.md", "docs/reproduce.md", "docs/design.md", "docs/milestones.md", "docs/audit_record.json", "docs/mutation_report.json", "docs/run-telemetry.jsonl", "LICENSE", "environment/Dockerfile", "environment/requirements.txt", ".github/workflows/ci.yml", "starter/app/__init__.py", "starter/app/dispatch_observability.py"]}
+== [2/9] empty submission must fail ==
+empty submission failed as expected (exit=1): 17 failed, 8 passed in 0.16s
+== [3/9] apply reference solution ==
+reference solution applied to <tmp>/ref
+== [4/9] mutation testing ==
+{"mutants": 8, "killed": 8, "kill_rate": 1.0, "results": [{"label": "stalled_boundary_strict", "status": "killed", "returncode": 1}, {"label": "pending_boundary_strict", "status": "killed", "returncode": 1}, {"label": "dedupe_window_inclusive", "status": "killed", "returncode": 1}, {"label": "histogram_boundary_exclusive", "status": "killed", "returncode": 1}, {"label": "timeline_tie_rank_reversed", "status": "killed", "returncode": 1}, {"label": "out_of_order_detection_disabled", "status": "killed", "returncode": 1}, {"label": "cooldown_ignored", "status": "killed", "returncode": 1}, {"label": "percentile_nearest_rank", "status": "killed", "returncode": 1}]}
+== [5/9] milestone telemetry ==
+{"milestones": 6, "failed": [], "total_wait_ms": 1986}
+== [6/9] reference pytest -v ==
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: <task>
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0, hypothesis-6.170.28, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 25 items
+
+tests/test_outputs.py .........................                          [100%]
+
+============================== 25 passed in 0.14s ==============================
+== [7/9] ruff ==
+All checks passed!
+== [8/9] mypy ==
+Success: no issues found in 2 source files
+== [9/9] anti-cheat audit ==
+{"schema_version": "1.2", "task_id": "17277", "auditor": "maple-api", "method": "scripts/audit_check.py (deterministic, offline)", "status": "passed", "checks": [{"id": "starter_no_reference_leak", "method": "starter stub structure check + 5-line overlap scan against solution/", "passed": true, "evidence": "1 starter stubs, 0 shared 5-line windows with 1 solution modules"}, {"id": "solution_no_test_dependency", "method": "source scan for test references + AST import/open/eval/exec scan of solution/app", "passed": true, "evidence": "solution modules never import tests, never call open()/eval()/exec(), never mention test_outputs or HARBOR_WORKDIR"}, {"id": "no_network_runtime", "method": "AST import scan for network modules + runtime import with socket.socket patched to raise", "passed": true, "evidence": "imported ['dispatch_observability'] while socket was blocked"}, {"id": "no_secrets_or_personal_data", "method": "regex scan of starter/solution/tests/scripts/environment/.github for e-mail, tokens, keys, private keys and absolute home paths", "passed": true, "evidence": "15 text files scanned, 0 credential/PII patterns"}, {"id": "fixtures_generated_at_runtime", "method": "grading-test scan: every input built in-process, no fixture/answer file reads, no absolute paths", "passed": true, "evidence": "25 test functions, inputs built in-process, no disk fixtures"}, {"id": "empty_submission_fails", "method": "run tests/test_outputs.py against starter/ copy with HARBOR_WORKDIR and require non-zero exit", "passed": true, "evidence": "exit=1; FAILED tests/test_outputs.py::test_randomized_consistency_with_oracle - NotIm..."}, {"id": "sources_and_license", "method": "docs/SOURCES.md keyword check + LICENSE (MIT) + docs/PROVENANCE.md task id", "passed": true, "evidence": "SOURCES.md contains originality, AI-training grant, license and zero-real-data statements; LICENSE=MIT; PROVENANCE present"}, {"id": "solution_not_keyed_to_test_fixtures", "method": "word-boundary scan of solution/app for fixture-only identifiers used by tests/test_outputs.py", "passed": true, "evidence": "0 fixture-only identifiers found in solution/app (generic logic, no answer table)"}]}
+ALL GATES PASSED

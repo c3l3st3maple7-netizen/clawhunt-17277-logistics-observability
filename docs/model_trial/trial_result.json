@@ -1,0 +1,37 @@
+{
+  "task_id": "17277",
+  "provider": "pollinations.ai (OpenAI-compatible endpoint)",
+  "endpoint": "https://text.pollinations.ai/openai",
+  "requested_model": "openai",
+  "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+  "run_at": "2026-12-26T01:30:31+00:00",
+  "duration_seconds": 1.5,
+  "rounds": 3,
+  "protocol": "single-shot compact prompt (<=140 lines) + tail-continuation rounds if capped",
+  "tokens_in": 12051,
+  "tokens_out": 3727,
+  "finish_reason": "stop",
+  "parse_ok": true,
+  "code_chars": 13862,
+  "code_lines": 393,
+  "test_returncode": 1,
+  "tests_passed": 12,
+  "tests_failed": 13,
+  "tests_errors": 0,
+  "behavior_returncode": 1,
+  "behavior_tests_passed": 6,
+  "behavior_tests_failed": 11,
+  "behavior_tests_errors": 0,
+  "summary_line": "FAILED tests/test_outputs.py::test_randomized_consistency_with_oracle - sqlit...",
+  "tail": [
+    "FAILED tests/test_outputs.py::test_pipeline_snapshot_empty_and_rounding - ass...",
+    "FAILED tests/test_outputs.py::test_alert_state_machine_pending_firing_resolve",
+    "FAILED tests/test_outputs.py::test_alert_state_machine_labels_pending_resolve_and_cooldown",
+    "FAILED tests/test_outputs.py::test_randomized_consistency_with_oracle - sqlit..."
+  ],
+  "prompt_chars": 10793,
+  "artifacts": [
+    "docs/model_trial/model_output.py",
+    "docs/model_trial/raw_response.txt"
+  ]
+}
